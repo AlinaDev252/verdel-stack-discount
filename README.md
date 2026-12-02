@@ -20,6 +20,7 @@ When the cart holds exactly one one-time formula, checkout shows a block under t
 
 - It suggests what Shopify's product recommendations pair with the formula in the cart. If none of those is a formula in stock, it takes the first formula in stock that isn't in the cart.
 - The saving in the heading is 10% of each line, rounded per line, the same way the function rounds. The promise matches the discount to the cent.
+- It stays hidden when the formula already has another discount, such as a wholesale price. The two discounts don't stack, so the promised saving would be wrong.
 - It stays hidden for subscription-only carts, carts that already qualify, and B2B buyers. The B2B check reads the buyer's company, which needs protected customer data access on a live store.
 
 Checkout UI extensions only run on Shopify Plus stores. Development stores can run them for testing, which is how this one runs.
