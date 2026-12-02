@@ -63,3 +63,8 @@ test('no offer for B2B buyers', () => {
 test('ignores non-formula lines', () => {
   assert.equal(bundleOffer({ lines: [line(9, 20)], formulas, recommended: [] }), null);
 });
+
+test('no offer when a formula line already has another discount, like wholesale tiers', () => {
+  const discounted = { ...line(1, 151.2), discountAllocations: [{ discountedAmount: { amount: '16.80' } }] };
+  assert.equal(bundleOffer({ lines: [discounted], formulas, recommended: [] }), null);
+});

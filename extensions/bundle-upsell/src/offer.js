@@ -8,6 +8,7 @@ export function bundleOffer({ lines, formulas, recommended, b2b = false }) {
   );
   const oneTime = formulaLines.filter((line) => !line.merchandise.sellingPlan);
   if (new Set(oneTime.map((line) => line.merchandise.product.id)).size !== 1) return null;
+  if (oneTime.some((line) => line.discountAllocations?.length)) return null;
 
   const inBag = new Set(formulaLines.map((line) => line.merchandise.product.id));
   const candidates = formulas.filter(
